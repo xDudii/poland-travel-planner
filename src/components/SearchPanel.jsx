@@ -1,15 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import './SearchPanel.css';
 
-function SearchPanel() {
+function SearchPanel({ formData, setFormData, onSearch  }) {
 
-  const [formData, setFormData] = useState({
-    startLocation: '',
-    endLocation: '',
-    travelDate: '',
-    returnDate: '',
-    transport: '',
-  });
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -18,10 +11,10 @@ function SearchPanel() {
       [name]: value,
     }));
   }
-
+  
   const handleSubmit = (e) => {
     e.preventDefault();
-    console.log('Wyszukiwanie tras z danymi:', formData);
+    onSearch(formData);
   }
 
 

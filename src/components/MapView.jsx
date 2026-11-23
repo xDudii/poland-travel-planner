@@ -1,6 +1,6 @@
 import './MapView.css';
-import { useState } from 'react';
-import { MapContainer, TileLayer, CircleMarker, Popup, useMapEvents, Marker } from 'react-leaflet';
+import { useState, useEffect } from 'react';
+import { MapContainer, TileLayer, CircleMarker, Popup, useMapEvents, Marker, Polyline, useMap } from 'react-leaflet';
 
 function UserMarker() {
   const [position, setPosition] = useState(null);
@@ -10,6 +10,7 @@ function UserMarker() {
       setPosition(event.latlng);
     },
   });
+
 
   if (!position) return null;
 
@@ -24,6 +25,7 @@ function UserMarker() {
         },
       }}
     >
+  
       <Popup>
         <div>
           <h3>Wspolrzedne</h3>
@@ -35,9 +37,30 @@ function UserMarker() {
   );
 }
 
+  function findCityByName(name, cities) {
+    const normalizedName = name.trim().toLowerCase();
+    return Object.values(cities).find(city => city.name.toLowerCase() === normalizedName);
+  }
+
+  function FitBounds({startCity, endCity})  {
+    const map = useMap();
+
+    useEffect(() => {
+      map.fitBounds(
+        [[startCity.lat, startCity.lng], [endCity.lat, endCity.lng]], { padding: [50, 50], animate: true });
+    }, [startCity, endCity, map]);
+    return null;
+  }
 
 
-function MapView() {
+function MapView({ formData, cities }) {
+  const startCity = formData
+  ? findCityByName(formData.startLocation, cities)
+  : null;
+
+const endCity = formData
+  ? findCityByName(formData.endLocation, cities)
+  : null;
   return (
     <div className="map-view">
       <MapContainer center={[52.0, 19.0]} zoom={6} scrollWheelZoom>
@@ -45,27 +68,26 @@ function MapView() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
-        <CircleMarker center={[50.0412, 21.9991]} radius={7} color="green">
-          <Popup>
-            <div>
-              <h3>Rzeszów</h3>
-              <p>Przykładowy punkt początkowy</p>
-            </div>
-          </Popup>
-        </CircleMarker>
-
-        <CircleMarker center={[50.0647, 19.9450]} radius={7} color="blue">
-          <Popup>
-            <div>
-              <h3>Kraków</h3>
-              <p>Przykładowy punkt końcowy</p>
-            </div>
-          </Popup>
-        </CircleMarker>
+        {startCity && (
+          <CircleMarker center={[startCity.lat, startCity.lng]} radius={10} color="blue">
+            <Popup>Start: {formData.startLocation}</Popup>
+          </CircleMarker>
+        )}
+        {endCity && (
+          <CircleMarker center={[endCity.lat, endCity.lng]} radius={10} color="red">
+            <Popup>End: {formData.endLocation}</Popup>
+          </CircleMarker>
+        )}
+        {startCity && endCity && (
+          <>
+          <Polyline positions={[[startCity.lat, startCity.lng], [endCity.lat, endCity.lng]]} color="green" />
+          <FitBounds startCity={startCity} endCity={endCity} />
+          </>
+        )}
         <UserMarker></UserMarker>
       </MapContainer>
     </div>
   );
 }
-
+  
 export default MapView;
