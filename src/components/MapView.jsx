@@ -28,7 +28,7 @@ function UserMarker() {
   
       <Popup>
         <div>
-          <h3>Wspolrzedne</h3>
+          <h3>Współrzędne</h3>
           <p>{position.lat.toFixed(5)}</p>
           <p>{position.lng.toFixed(5)}</p>
         </div>
@@ -36,11 +36,6 @@ function UserMarker() {
     </Marker>
   );
 }
-
-  function findCityByName(name, cities) {
-    const normalizedName = name.trim().toLowerCase();
-    return Object.values(cities).find(city => city.name.toLowerCase() === normalizedName);
-  }
 
   function FitBounds({startCity, endCity})  {
     const map = useMap();
@@ -53,14 +48,11 @@ function UserMarker() {
   }
 
 
-function MapView({ formData, cities }) {
-  const startCity = formData
-  ? findCityByName(formData.startLocation, cities)
-  : null;
+function MapView({ formData}) {
+  const startCity = formData?.startCity ?? null;
 
-const endCity = formData
-  ? findCityByName(formData.endLocation, cities)
-  : null;
+const endCity = formData?.endCity ?? null;
+
   return (
     <div className="map-view">
       <MapContainer center={[52.0, 19.0]} zoom={6} scrollWheelZoom>

@@ -39,20 +39,28 @@ function App() {
     setIsLoading(true);
     try {
       const startCity = await getCity(tripData.startLocation);
-    
 
       if (startCity == null) {
         throw new Error('Nie znaleziono miasta początkowego.');
       } 
         console.log('Miasto początkowe:', startCity);
-     
+
+      await new Promise(resolve => setTimeout(resolve, 1100));
+
+      const endCity = await getCity(tripData.endLocation);
+
+        if (endCity == null) {
+          throw new Error('Nie znaleziono miasta docelowego.');
+        }
+        console.log('Miasto docelowe:', endCity);
+        setSubmittedTrip({ ...tripData, startCity, endCity });
+
     }
     catch(error){
       console.error('Błąd podczas wyszukiwania.', error);
     } finally {
       setIsLoading(false);
     }
-      setSubmittedTrip(tripData);
   }
 
   return (
@@ -62,7 +70,7 @@ function App() {
       <main className="main-content">
         {isLoading && <p>Wyszukiwanie trasy...</p>}
         <SearchPanel formData={formData} setFormData={setFormData} cities={cities} onSearch={handleSearch} isLoading={isLoading} />
-        <MapView formData={submittedTrip} cities={cities}  />
+        <MapView formData={submittedTrip}  />
       </main>
 
     
