@@ -53,6 +53,9 @@ function MapView({ formData}) {
 
 const endCity = formData?.endCity ?? null;
 
+  const route = formData?.route?.geometry?.coordinates?? null;
+  const routeLatLngs = route ? route.map(([lng, lat]) => [lat, lng]) : null;
+
   return (
     <div className="map-view">
       <MapContainer center={[52.0, 19.0]} zoom={6} scrollWheelZoom>
@@ -70,9 +73,9 @@ const endCity = formData?.endCity ?? null;
             <Popup>End: {formData.endLocation}</Popup>
           </CircleMarker>
         )}
-        {startCity && endCity && (
+        {startCity && endCity && routeLatLngs && (
           <>
-          <Polyline positions={[[startCity.lat, startCity.lng], [endCity.lat, endCity.lng]]} color="green" />
+          <Polyline positions={routeLatLngs} color="green" />
           <FitBounds startCity={startCity} endCity={endCity} />
           </>
         )}
