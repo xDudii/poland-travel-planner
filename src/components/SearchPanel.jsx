@@ -1,7 +1,7 @@
 import React from 'react';
 import './SearchPanel.css';
 
-function SearchPanel({ formData, setFormData, onSearch  }) {
+function SearchPanel({ formData, setFormData, onSearch, isLoading  }) {
 
 
   const handleInputChange = (e) => {
@@ -81,7 +81,7 @@ function SearchPanel({ formData, setFormData, onSearch  }) {
             <option value="bus">Autobus</option>
           </select>
         </div>
-        <button type="submit" className="search-panel__submit-btn">
+        <button type="submit" className="search-panel__submit-btn" disabled={isLoading}>
           Szukaj
         </button>
       </form>

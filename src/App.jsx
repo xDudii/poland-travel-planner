@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import Header from './components/Header';
 import SearchPanel from './components/SearchPanel';
 import MapView from './components/MapView';
+import { getCity } from './services/geocoding';
 import './App.css';
 
 
@@ -32,14 +33,35 @@ function App() {
   });
 
   const [submittedTrip, setSubmittedTrip] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  async function handleSearch(tripData) {
+    setIsLoading(true);
+    try {
+      const startCity = await getCity(tripData.startLocation);
+    
+
+      if (startCity == null) {
+        throw new Error('Nie znaleziono miasta początkowego.');
+      } 
+        console.log('Miasto początkowe:', startCity);
+     
+    }
+    catch(error){
+      console.error('Błąd podczas wyszukiwania.', error);
+    } finally {
+      setIsLoading(false);
+    }
+      setSubmittedTrip(tripData);
+  }
 
   return (
     <div className="travel-app">
       <Header />
 
       <main className="main-content">
-  
-        <SearchPanel formData={formData} setFormData={setFormData} cities={cities} onSearch={setSubmittedTrip} />
+        {isLoading && <p>Wyszukiwanie trasy...</p>}
+        <SearchPanel formData={formData} setFormData={setFormData} cities={cities} onSearch={handleSearch} isLoading={isLoading} />
         <MapView formData={submittedTrip} cities={cities}  />
       </main>
 
