@@ -31,12 +31,15 @@ function App() {
 
     
   });
-
+  const [searchError, setSearchError] = useState(null);
   const [submittedTrip, setSubmittedTrip] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  
 
   async function handleSearch(tripData) {
+    if (isLoading) return; 
     setIsLoading(true);
+    setSearchError(null);
     try {
       const startCity = await getCity(tripData.startLocation);
 
@@ -57,7 +60,7 @@ function App() {
 
     }
     catch(error){
-      console.error('Błąd podczas wyszukiwania.', error);
+      setSearchError(error.message);
     } finally {
       setIsLoading(false);
     }
@@ -68,7 +71,8 @@ function App() {
       <Header />
 
       <main className="main-content">
-        {isLoading && <p>Wyszukiwanie trasy...</p>}
+        {isLoading && <p>Wyszukiwanie trasy...</p>} 
+        {searchError && <p>{searchError}</p>}
         <SearchPanel formData={formData} setFormData={setFormData} cities={cities} onSearch={handleSearch} isLoading={isLoading} />
         <MapView formData={submittedTrip}  />
       </main>
