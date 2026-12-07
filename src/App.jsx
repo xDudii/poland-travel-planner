@@ -65,7 +65,7 @@ function App() {
       <main className="main-content">
         {isLoading && <p>Wyszukiwanie trasy...</p>} 
         {searchError && <p>{searchError}</p>}
-        <SearchPanel formData={formData} setFormData={setFormData} onSearch={handleSearch} isLoading={isLoading} />
+        <SearchPanel formData={formData} setFormData={setFormData} onSearch={handleSearch} isLoading={isLoading} route={submittedTrip?.route} />
         <MapView formData={submittedTrip}  />
       </main>
 

@@ -1,7 +1,8 @@
 import React from 'react';
 import './SearchPanel.css';
+import RouteSummary from './RouteSummary';
 
-function SearchPanel({ formData, setFormData, onSearch, isLoading  }) {
+function SearchPanel({ formData, setFormData, onSearch, isLoading, route }) {
 
 
   const handleInputChange = (e) => {
@@ -85,6 +86,7 @@ function SearchPanel({ formData, setFormData, onSearch, isLoading  }) {
           Szukaj
         </button>
       </form>
+      <RouteSummary route={route} />
     </section>
   );
 }
