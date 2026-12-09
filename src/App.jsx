@@ -4,6 +4,7 @@ import SearchPanel from './components/SearchPanel';
 import MapView from './components/MapView';
 import { getCity } from './services/geocoding';
 import { getRoute } from './services/routing';
+import {getAttractions} from './services/attractions';
 import './App.css';
 
 
@@ -36,9 +37,7 @@ function App() {
         throw new Error('Nie znaleziono miasta początkowego.');
       } 
        
-
       await new Promise(resolve => setTimeout(resolve, 1100));
-
       const endCity = await getCity(tripData.endLocation);
 
         if (endCity == null) {
@@ -46,6 +45,16 @@ function App() {
         }
 
         const route = await getRoute(startCity, endCity);
+
+        try {
+            const attractions = await getAttractions(endCity);
+
+            console.log('Znalezione atrakcje:', attractions);
+            console.log('Liczba atrakcji:', attractions.length);
+
+          } catch (error) {
+            console.error('Nie udało się pobrać atrakcji:', error);
+          }
 
         setSubmittedTrip({ ...tripData, startCity, endCity, route: route.routes[0] });
 
@@ -67,8 +76,8 @@ function App() {
         {searchError && <p>{searchError}</p>}
         <SearchPanel formData={formData} setFormData={setFormData} onSearch={handleSearch} 
         isLoading={isLoading} route={submittedTrip?.route} startLocation={submittedTrip?.startLocation}
-        endLocation={submittedTrip?.endLocation} transport={submittedTrip?.transport} 
-        />
+        endLocation={submittedTrip?.endLocation} transport={submittedTrip?.transport} travelDate={submittedTrip?.travelDate} returnDate={submittedTrip?.returnDate} />
+  
         <MapView formData={submittedTrip}  />
       </main>
 

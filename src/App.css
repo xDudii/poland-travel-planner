@@ -10,7 +10,7 @@ a {
 
 
 .travel-app {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   flex-direction: column;
 }
@@ -20,11 +20,18 @@ a {
   flex: 1;
   width: 100%;
   min-height: 0;
+  min-width: 0;
+  overflow: hidden;
 }
 
 @media (max-width: 768px) {
-  .main-content {
-    flex-direction: column;
+  .travel-app {
+    height: auto;
+    min-height: 100vh;
   }
 
+  .main-content {
+    flex-direction: column;
+    overflow: visible;
+  }
 }

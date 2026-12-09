@@ -2,7 +2,7 @@ import React from 'react';
 import './SearchPanel.css';
 import RouteSummary from './RouteSummary';
 
-function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startLocation, endLocation, transport }) {
+function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startLocation, endLocation, transport , travelDate, returnDate }) {
 
 
   const handleInputChange = (e) => {
@@ -86,7 +86,7 @@ function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startL
           Szukaj
         </button>
       </form>
-      <RouteSummary route={route} startLocation={startLocation} endLocation={endLocation} transport={transport} />
+      <RouteSummary route={route} startLocation={startLocation} endLocation={endLocation} transport={transport} travelDate={travelDate} returnDate={returnDate} />
     </section>
   );
 }

@@ -16,8 +16,8 @@
     justify-content: space-between;
     gap: 2em;
     align-items: center;
-    margin: 20px 0;
-    flex-wrap: wrap;
+    margin: 10px 0 20px 0;
+ 
 
 }
 .route-summary h3 {
@@ -34,8 +34,21 @@
 .route-summary p {
     text-align: center;
 }
-.route-summary h4 img {
+.route-summary h4 img, .route-summary p img {
     width: 24px;
     height: 24px;
+    flex-shrink: 0;
+}
+
+.route-summary__date{
+   margin-right: auto;
+   margin-top: 10px;
+}
+
+.route-summary__date p {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
     flex-shrink: 0;
 }
