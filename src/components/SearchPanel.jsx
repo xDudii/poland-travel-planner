@@ -2,9 +2,10 @@ import React from 'react';
 import './SearchPanel.css';
 import RouteSummary from './RouteSummary';
 import AttractionDetails from './AttractionDetails';
+import PlannedAttractions from './PlannedAttractions';
 
 function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startLocation, endLocation, transport , 
-  travelDate, returnDate, selectedAttractionFilter, onAttractionFilterChange, selectedAttraction }) {
+  travelDate, returnDate, selectedAttractionFilter, onAttractionFilterChange, selectedAttraction, plannedAttractions, onAddAttraction, onRemoveAttraction, onSelectAttraction }) {
 
 
   const handleInputChange = (e) => {
@@ -19,6 +20,10 @@ function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startL
     e.preventDefault();
     onSearch(formData);
   }
+
+  const isAdded = plannedAttractions.some(
+  item => item.id === selectedAttraction?.id
+);
 
 
   return (
@@ -102,7 +107,8 @@ function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startL
           
         </select>
       </div>
-      <AttractionDetails attraction={selectedAttraction} />
+      <AttractionDetails   attraction={selectedAttraction} isAdded={isAdded} onAddAttraction={onAddAttraction} />
+       <PlannedAttractions attractions={plannedAttractions} onRemoveAttraction={onRemoveAttraction} onSelectAttraction={onSelectAttraction} />
       <RouteSummary route={route} startLocation={startLocation} endLocation={endLocation} transport={transport} travelDate={travelDate} returnDate={returnDate} />
     </section>
   );

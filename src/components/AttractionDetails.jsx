@@ -1,7 +1,7 @@
 import React from 'react';
 import './AttractionDetails.css';
 
-function AttractionDetails({ attraction }) {
+function AttractionDetails({ attraction, isAdded, onAddAttraction }) {
   if (!attraction) {
     return null;
   }
@@ -102,6 +102,15 @@ function AttractionDetails({ attraction }) {
           <ExternalLinkIcon />
         </a>
       )}
+
+        <button
+            className="attraction-details__add-button"
+            type="button"
+            onClick={() => onAddAttraction(attraction)}
+            disabled={isAdded}
+          >
+            {isAdded ? 'Dodano do planu' : 'Dodaj do planu'}
+          </button>
     </article>
   );
 }

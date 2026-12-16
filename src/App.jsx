@@ -26,6 +26,7 @@ function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedAttractionFilter, setSelectedAttractionFilter] = useState('all');
   const [selectedAttraction, setSelectedAttraction] = useState(null);
+  const [plannedAttractions, setPlannedAttractions] = useState([]);
   
 
   async function handleSearch(tripData) {
@@ -51,30 +52,14 @@ function App() {
         try {
             attractions = await getAttractions(endCity);
 
-            console.log('Znalezione atrakcje:', attractions);
-            console.log('Liczba atrakcji:', attractions.length);
-
-        console.table(
-          attractions.slice(0, 30).map(item => ({
-            name: item.name,
-            category: item.category,
-            address: item.address,
-            description: item.description,
-            website: item.website,
-            openingHours: item.openingHours,
-            phone: item.phone
-          }))
-        );
-        console.log('Liczba atrakcji z nazwą:', attractions.length);
-
         const categories = [...new Set(
             attractions.map(item => item.category)
           )];
 
-          console.log('Dostępne kategorie:', categories);
+ 
 
           } catch (error) {
-            console.error('Nie udało się pobrać atrakcji:', error);
+    
           }
         setSelectedAttraction(null);
         setSubmittedTrip({ ...tripData, startCity, endCity, route: route.routes[0], attractions });
@@ -88,6 +73,27 @@ function App() {
     }
   }
 
+
+      function handleAddAttraction(attraction) {
+      setPlannedAttractions(prev => {
+        const alreadyAdded = prev.some(
+          item => item.id === attraction.id
+        );
+
+        if (alreadyAdded) {
+          return prev;
+        }
+
+        return [...prev, attraction];
+      });
+    }
+
+    function handleRemoveAttraction(attractionId) {
+      setPlannedAttractions(prev =>
+        prev.filter(item => item.id !== attractionId)
+      );
+    }
+
   return (
     <div className="travel-app">
       <Header />
@@ -99,7 +105,12 @@ function App() {
         isLoading={isLoading} route={submittedTrip?.route} startLocation={submittedTrip?.startLocation}
         endLocation={submittedTrip?.endLocation} transport={submittedTrip?.transport} travelDate={submittedTrip?.travelDate} 
         returnDate={submittedTrip?.returnDate} selectedAttractionFilter={selectedAttractionFilter} 
-        onAttractionFilterChange={setSelectedAttractionFilter} selectedAttraction={selectedAttraction} />
+        onAttractionFilterChange={setSelectedAttractionFilter} selectedAttraction={selectedAttraction} 
+        plannedAttractions={plannedAttractions}
+        onAddAttraction={handleAddAttraction}
+        onRemoveAttraction={handleRemoveAttraction}
+        onSelectAttraction={setSelectedAttraction}
+        />
   
         <MapView formData={submittedTrip} selectedAttractionFilter={selectedAttractionFilter} onAttractionSelect={setSelectedAttraction}  />
       </main>
