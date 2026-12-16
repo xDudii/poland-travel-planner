@@ -53,17 +53,17 @@ function App() {
             console.log('Znalezione atrakcje:', attractions);
             console.log('Liczba atrakcji:', attractions.length);
 
-           console.table(
-            attractions.slice(0, 20).map(item => ({
-              id: item.id,
-              type: item.type,
-              name: item.name,
-              category: item.category,
-              lat: item.lat,
-              lng: item.lng
-            }))
-          );
-
+        console.table(
+          attractions.slice(0, 30).map(item => ({
+            name: item.name,
+            category: item.category,
+            address: item.address,
+            description: item.description,
+            website: item.website,
+            openingHours: item.openingHours,
+            phone: item.phone
+          }))
+        );
         console.log('Liczba atrakcji z nazwą:', attractions.length);
 
         const categories = [...new Set(

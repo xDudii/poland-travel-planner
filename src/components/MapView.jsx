@@ -1,6 +1,7 @@
 import './MapView.css';
 import { useState, useEffect } from 'react';
 import { MapContainer, TileLayer, CircleMarker, Popup, useMapEvents, Marker, Polyline, useMap } from 'react-leaflet';
+import MarkerClusterGroup from 'react-leaflet-cluster';
 
 function UserMarker() {
   const [position, setPosition] = useState(null);
@@ -59,7 +60,7 @@ function MapView({ formData, selectedAttractionFilter }) {
   const attractionCategories = {
   all: null,
   museum: ['museum', 'gallery'],
-  historic: ['monument', 'monument' , 'castle'],
+  historic: ['monument', 'memorial' , 'castle'],
   viewpoint: ['viewpoint'],
   entertainment: ['attraction', 'theme_park'],
   artwork: ['artwork']
@@ -89,25 +90,27 @@ const visibleAttractions = selectedAttractionFilter === 'all'
           </CircleMarker>
         )}
 
+        <MarkerClusterGroup chunkedLoading>
         {visibleAttractions.map((attraction) => (
-          <CircleMarker
+          <Marker
             key={attraction.id}
-            center={[attraction.lat, attraction.lng]}
-            radius={10}
-            color="orange"
+            position={[attraction.lat, attraction.lng]}
           >
             <Popup>
               <h3>{attraction.name}</h3>
               <p>{attraction.category}</p>
             </Popup>
-          </CircleMarker>
+          </Marker>
         ))}
+        </MarkerClusterGroup>
+
         {startCity && endCity && routeLatLngs && (
           <>
           <Polyline positions={routeLatLngs} color="green" />
           <FitBounds startCity={startCity} endCity={endCity} />
           </>
         )}
+
         <UserMarker></UserMarker>
       </MapContainer>
     </div>

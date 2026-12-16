@@ -32,14 +32,37 @@ const attractions = data.elements
   .map(item => {
     const lat = item.lat ?? item.center?.lat;
     const lon = item.lon ?? item.center?.lon;
+    const tags = item.tags ?? {};
+
+    const streetAddress = [
+    tags['addr:street'],
+    tags['addr:housenumber']
+    ].filter(Boolean).join(' ');
+
+    const addressParts = [
+        streetAddress,
+        tags['addr:postcode'],
+        tags['addr:city']
+        ].filter(Boolean);
+
+const address = tags['addr:full'] ?? (
+  addressParts.length ? addressParts.join(', ') : undefined
+);
 
     return {
       id: `${item.type}-${item.id}`,
       type: item.type,
-      name: item.tags?.name,
-      category: item.tags?.tourism ?? item.tags?.historic ?? 'Inne',
+      name:tags?.name,
+      category: tags?.tourism ?? tags?.historic ?? 'Inne',
       lat: lat,
-      lng: lon
+      lng: lon,
+      address: address,
+      description: tags['description:pl'] ?? tags.description ?? tags['description:en'],
+      website: tags.website ?? tags['contact:website'],
+      openingHours: tags.opening_hours,
+      phone: tags.phone ?? tags['contact:phone'],
+
+
     };
   })
   .filter(attraction => {
