@@ -25,6 +25,7 @@ function App() {
   const [submittedTrip, setSubmittedTrip] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [selectedAttractionFilter, setSelectedAttractionFilter] = useState('all');
+  const [selectedAttraction, setSelectedAttraction] = useState(null);
   
 
   async function handleSearch(tripData) {
@@ -75,7 +76,7 @@ function App() {
           } catch (error) {
             console.error('Nie udało się pobrać atrakcji:', error);
           }
-
+        setSelectedAttraction(null);
         setSubmittedTrip({ ...tripData, startCity, endCity, route: route.routes[0], attractions });
 
 
@@ -98,9 +99,9 @@ function App() {
         isLoading={isLoading} route={submittedTrip?.route} startLocation={submittedTrip?.startLocation}
         endLocation={submittedTrip?.endLocation} transport={submittedTrip?.transport} travelDate={submittedTrip?.travelDate} 
         returnDate={submittedTrip?.returnDate} selectedAttractionFilter={selectedAttractionFilter} 
-        onAttractionFilterChange={setSelectedAttractionFilter} />
+        onAttractionFilterChange={setSelectedAttractionFilter} selectedAttraction={selectedAttraction} />
   
-        <MapView formData={submittedTrip} selectedAttractionFilter={selectedAttractionFilter}  />
+        <MapView formData={submittedTrip} selectedAttractionFilter={selectedAttractionFilter} onAttractionSelect={setSelectedAttraction}  />
       </main>
 
     

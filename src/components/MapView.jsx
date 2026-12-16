@@ -49,7 +49,7 @@ function UserMarker() {
   }
 
 
-function MapView({ formData, selectedAttractionFilter }) {
+function MapView({ formData, selectedAttractionFilter, onAttractionSelect }) {
   const startCity = formData?.startCity ?? null;
 
   const endCity = formData?.endCity ?? null;
@@ -95,6 +95,9 @@ const visibleAttractions = selectedAttractionFilter === 'all'
           <Marker
             key={attraction.id}
             position={[attraction.lat, attraction.lng]}
+            eventHandlers={{
+              click: () => onAttractionSelect(attraction)
+            }}
           >
             <Popup>
               <h3>{attraction.name}</h3>
