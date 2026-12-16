@@ -48,13 +48,28 @@ function UserMarker() {
   }
 
 
-function MapView({ formData}) {
+function MapView({ formData, selectedAttractionFilter }) {
   const startCity = formData?.startCity ?? null;
 
-const endCity = formData?.endCity ?? null;
-
+  const endCity = formData?.endCity ?? null;
+  const attractions = formData?.attractions ?? [];
   const route = formData?.route?.geometry?.coordinates?? null;
   const routeLatLngs = route ? route.map(([lng, lat]) => [lat, lng]) : null;
+
+  const attractionCategories = {
+  all: null,
+  museum: ['museum', 'gallery'],
+  historic: ['monument', 'monument' , 'castle'],
+  viewpoint: ['viewpoint'],
+  entertainment: ['attraction', 'theme_park'],
+  artwork: ['artwork']
+};
+
+const visibleAttractions = selectedAttractionFilter === 'all' 
+  ? attractions 
+  : attractions.filter((attraction) => 
+      attractionCategories[selectedAttractionFilter]?.includes(attraction.category)
+    );
 
   return (
     <div className="map-view">
@@ -73,6 +88,20 @@ const endCity = formData?.endCity ?? null;
             <Popup>End: {formData.endLocation}</Popup>
           </CircleMarker>
         )}
+
+        {visibleAttractions.map((attraction) => (
+          <CircleMarker
+            key={attraction.id}
+            center={[attraction.lat, attraction.lng]}
+            radius={10}
+            color="orange"
+          >
+            <Popup>
+              <h3>{attraction.name}</h3>
+              <p>{attraction.category}</p>
+            </Popup>
+          </CircleMarker>
+        ))}
         {startCity && endCity && routeLatLngs && (
           <>
           <Polyline positions={routeLatLngs} color="green" />

@@ -24,6 +24,7 @@ function App() {
   const [searchError, setSearchError] = useState(null);
   const [submittedTrip, setSubmittedTrip] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedAttractionFilter, setSelectedAttractionFilter] = useState('all');
   
 
   async function handleSearch(tripData) {
@@ -45,18 +46,37 @@ function App() {
         }
 
         const route = await getRoute(startCity, endCity);
-
+        let attractions = [];
         try {
-            const attractions = await getAttractions(endCity);
+            attractions = await getAttractions(endCity);
 
             console.log('Znalezione atrakcje:', attractions);
             console.log('Liczba atrakcji:', attractions.length);
+
+           console.table(
+            attractions.slice(0, 20).map(item => ({
+              id: item.id,
+              type: item.type,
+              name: item.name,
+              category: item.category,
+              lat: item.lat,
+              lng: item.lng
+            }))
+          );
+
+        console.log('Liczba atrakcji z nazwą:', attractions.length);
+
+        const categories = [...new Set(
+            attractions.map(item => item.category)
+          )];
+
+          console.log('Dostępne kategorie:', categories);
 
           } catch (error) {
             console.error('Nie udało się pobrać atrakcji:', error);
           }
 
-        setSubmittedTrip({ ...tripData, startCity, endCity, route: route.routes[0] });
+        setSubmittedTrip({ ...tripData, startCity, endCity, route: route.routes[0], attractions });
 
 
     }
@@ -76,9 +96,11 @@ function App() {
         {searchError && <p>{searchError}</p>}
         <SearchPanel formData={formData} setFormData={setFormData} onSearch={handleSearch} 
         isLoading={isLoading} route={submittedTrip?.route} startLocation={submittedTrip?.startLocation}
-        endLocation={submittedTrip?.endLocation} transport={submittedTrip?.transport} travelDate={submittedTrip?.travelDate} returnDate={submittedTrip?.returnDate} />
+        endLocation={submittedTrip?.endLocation} transport={submittedTrip?.transport} travelDate={submittedTrip?.travelDate} 
+        returnDate={submittedTrip?.returnDate} selectedAttractionFilter={selectedAttractionFilter} 
+        onAttractionFilterChange={setSelectedAttractionFilter} />
   
-        <MapView formData={submittedTrip}  />
+        <MapView formData={submittedTrip} selectedAttractionFilter={selectedAttractionFilter}  />
       </main>
 
     

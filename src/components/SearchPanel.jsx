@@ -2,7 +2,8 @@ import React from 'react';
 import './SearchPanel.css';
 import RouteSummary from './RouteSummary';
 
-function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startLocation, endLocation, transport , travelDate, returnDate }) {
+function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startLocation, endLocation, transport , 
+  travelDate, returnDate, selectedAttractionFilter, onAttractionFilterChange }) {
 
 
   const handleInputChange = (e) => {
@@ -86,6 +87,21 @@ function SearchPanel({ formData, setFormData, onSearch, isLoading, route, startL
           Szukaj
         </button>
       </form>
+
+      <div className="search-panel__input-group">
+        <label htmlFor="attractionFilter">Filtr atrakcji:</label>
+
+        <select id="attractionFilter" value={selectedAttractionFilter} onChange={(e) => onAttractionFilterChange(e.target.value)}>
+          <option value="all">Wszystkie</option>
+          <option value="museum">Muzea i galerie</option>
+          <option value="historic">Zabytki i pomniki</option>
+          <option value="viewpoint">Punkty widokowe</option>
+          <option value="entertainment">Atrakcje i rozrywka</option>
+          <option value="artwork">Sztuka</option>
+          
+        </select>
+      </div>
+
       <RouteSummary route={route} startLocation={startLocation} endLocation={endLocation} transport={transport} travelDate={travelDate} returnDate={returnDate} />
     </section>
   );
